@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe8">
+  <title>Графен</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="shell header-inner">
+      <div class="brand"><strong>ГРАФЕН</strong></div>
+      <span class="header-note">Как создать эффективную презентацию</span>
+    </div>
+  </header>
+
+  <main class="shell main">
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="section-heading">
+        <div><h1 id="practice-title">Пять правок одного слайда</h1><p class="practice-note">Исправьте ошибки в анонсе и проследите, как меняется внимание зрителя.</p></div>
+      </div>
+      <div class="workbench">
+        <div class="canvas-column">
+          <div class="poster-space">
+            <div class="poster-wrapper">
+              <div id="live-poster" class="poster-host" aria-label="Интерактивный макет анонса"></div>
+              <p class="canvas-caption" id="canvas-caption">Исходный вариант анонса</p>
+            </div>
+          </div>
+        </div>
+        <aside class="controls" aria-label="Управление исправлениями">
+          <div class="explanation" aria-live="polite" aria-atomic="true">
+            <h3 id="step-title">Что вы заметили первым?</h3>
+            <p id="step-description">Посмотрите на анонс. Понятно ли, чему посвящены занятия и как записаться?</p>
+          </div>
+          <ol class="steps" id="steps">
+            <li><button type="button" data-step="0"><span>00</span>Исходный вариант <i aria-hidden="true"></i></button></li>
+            <li><button type="button" data-step="1"><span>01</span>Визуальная иерархия <i aria-hidden="true"></i></button></li>
+            <li><button type="button" data-step="2"><span>02</span>Лаконичность <i aria-hidden="true"></i></button></li>
+            <li><button type="button" data-step="3"><span>03</span>Изображения <i aria-hidden="true"></i></button></li>
+            <li><button type="button" data-step="4"><span>04</span>Контраст <i aria-hidden="true"></i></button></li>
+            <li><button type="button" data-step="5"><span>05</span>Призыв к действию <i aria-hidden="true"></i></button></li>
+          </ol>
+          <div class="progress">
+            <div class="meter" role="progressbar" aria-label="Выполнено исправлений" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="meter"><span></span></div>
+            <p id="progress-label" class="progress-label">0 из 5 исправлений</p>
+          </div>
+          <div class="button-row">
+            <button type="button" class="button secondary" id="previous" disabled>Назад</button>
+            <button type="button" class="button primary" id="next">Исправить <span aria-hidden="true">→</span></button>
+          </div>
+          <button class="reset" id="restart" type="button" disabled>Начать заново</button>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <template id="poster-template">
+    <div class="poster">
+      <div class="poster-brand"><b>ГРАФЕН</b><span>Частная школа искусств</span></div>
+      <div class="poster-top-line"></div>
+      <div class="variant before old-title" data-fix="1">Изобразительное искусство</div>
+      <div class="variant after new-title" data-fix="1">Изобразительное<br>искусство</div>
+      <div class="variant before old-description" data-fix="2">
+        <strong>О ЗАНЯТИЯХ</strong>
+        <p>На занятиях по изобразительному искусству участники знакомятся с основами рисунка и постепенно проходят путь от первого эскиза до законченной работы. Занятия подходят новичкам от 12 лет и проходят по субботам в 15:00. Все необходимые материалы предоставляет школа. Запись у администратора.</p>
+      </div>
+      <div class="variant after new-description" data-fix="2">
+        <p>Рисуем от первого эскиза<br>до законченной работы</p>
+        <div class="poster-divider"></div>
+        <span>Для новичков от 12 лет · Материалы включены</span>
+      </div>
+      <div class="variant before old-photo" data-fix="3">
+        <div class="guitar-shadow"></div>
+        <img class="guitar" src="assets/guitar.jpg" alt="Игра на гитаре">
+        <figure class="small-photo"><img src="assets/artist-small.jpg" alt="Художница за работой"></figure>
+      </div>
+      <figure class="variant after new-photo" data-fix="3">
+        <img src="assets/artist.jpg" alt="Художница рисует углём в мастерской">
+        <figcaption>Рисунок углём в мастерской</figcaption>
+        <span class="tape" aria-hidden="true"></span>
+      </figure>
+      <div class="variant before old-schedule" data-fix="4">По субботам в 15:00</div>
+      <div class="variant after new-schedule" data-fix="4">По субботам в 15:00</div>
+      <div class="variant after poster-cta" data-fix="5">Запись у администратора</div>
+      <div class="poster-bottom-line"></div>
+    </div>
+  </template>
+</body>
+</html>
